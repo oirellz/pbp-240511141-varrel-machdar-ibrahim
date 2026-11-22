@@ -20,7 +20,7 @@ function render() {
  const li = document.createElement("li");
  if (todo.selesai) li.classList.add("selesai");
  li.innerHTML = `
- <input type="checkbox" ${todo.selesai ? "checked" : ""} dataid="${todo.id}">
+ <input type="checkbox" ${todo.selesai ? "checked" : ""} data-id="${todo.id}">
  <span class="teks">${todo.teks}</span>
  <button class="hapus" data-id="${todo.id}">Hapus</button>
  `;
