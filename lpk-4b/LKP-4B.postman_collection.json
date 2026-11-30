@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "LKP 4B MongoDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "item_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 POST tambah",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/items",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Laptop\",\n  \"harga\": 8000000,\n  \"kategori\": \"elektronik\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"item_id\", pm.response.json().data._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 GET semua",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/items"
+      }
+    },
+    {
+      "name": "03 GET ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/items/{{item_id}}"
+      }
+    },
+    {
+      "name": "04 PUT",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/items/{{item_id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"harga\": 7500000\n}"
+        }
+      }
+    },
+    {
+      "name": "05 DELETE",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/items/{{item_id}}"
+      }
+    }
+  ]
+}
