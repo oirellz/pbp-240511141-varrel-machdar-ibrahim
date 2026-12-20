@@ -1,4 +1,4 @@
-# Toko App — Sistem Kasir Full-Stack
+# Toko App — Sistem Kasir Full-Stack KELOMPOK 8
 
 Konversi project `crud-kasir` (PHP + MySQL + Bootstrap) menjadi React + Vite, Express.js, dan MongoDB untuk UTS PBP pertemuan 8. Antarmuka mempertahankan konsep navbar gelap, tabel Bootstrap, form manajemen barang, dan keranjang kasir dua kolom dari project asli.
 
