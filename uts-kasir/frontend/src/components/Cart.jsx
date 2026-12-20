@@ -1,0 +1,6 @@
+import { DataTable, Field } from './UI';
+import { rupiah } from '../api';
+export default function Cart({ items, remove, bayar, setBayar, checkout, busy }) {
+  const total=items.reduce((s,p)=>s+p.harga_jual*p.jumlah,0), change=Number(bayar)-total;
+  return <><DataTable headers={['Produk','Harga','Qty','Subtotal','Aksi']} empty={!items.length} message="Keranjang masih kosong">{items.map(p=><tr key={p._id}><td>{p.nama_produk}</td><td>{rupiah(p.harga_jual)}</td><td>{p.jumlah}</td><td>{rupiah(p.harga_jual*p.jumlah)}</td><td><button type="button" className="btn btn-danger btn-sm" disabled={busy} onClick={()=>remove(p._id)}>Hapus</button></td></tr>)}</DataTable><div className="total-box mt-3"><span>Total Belanja</span><strong>{rupiah(total)}</strong></div><form onSubmit={checkout} className="mt-3"><Field label="Uang Bayar"><input className="form-control" type="number" required min={total} step="1" value={bayar} onChange={e=>setBayar(e.target.value)} placeholder="Masukkan uang bayar" disabled={busy||!items.length}/></Field><div className="d-flex justify-content-between my-3"><span>Kembalian</span><strong>{bayar!==''&&change>=0?rupiah(change):'—'}</strong></div><button className="btn btn-success w-100" disabled={busy||!items.length}>{busy?'Memproses...':'Selesaikan Transaksi (Checkout)'}</button></form></>;
+}

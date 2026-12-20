@@ -1,0 +1,11 @@
+.transaction-proof { display: none; }
+.report-filters, .report-summary, .report-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-bottom: 1rem; }
+.report-actions { margin: 0; }
+.report-summary { background: #f2f6fa; border-radius: .5rem; padding: .75rem; }
+@media print {
+  body:has(> .transaction-proof) > :not(.transaction-proof) { display: none !important; }
+  .transaction-proof { display: block; color: black; background: white; font: 12pt sans-serif; }
+  .transaction-proof table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+  .transaction-proof td, .transaction-proof th { padding: .3em; text-align: left; border-bottom: 1px solid #777; }
+  .transaction-proof tr { break-inside: avoid; }
+}

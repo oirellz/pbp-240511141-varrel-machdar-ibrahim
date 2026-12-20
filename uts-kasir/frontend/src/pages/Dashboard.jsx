@@ -1,0 +1,9 @@
+import { useResource } from '../useResource';
+import { Alert, PageHeader, Panel, DataTable } from '../components/UI';
+import { rupiah } from '../api';
+import TurnoverChart from '../components/TurnoverChart';
+export default function Dashboard() {
+  const { data:d, loading, error, reload } = useResource('/dashboard');
+  const stats = [['Total Produk',d.jumlah_produk],['Kategori',d.jumlah_kategori],['Supplier aktif',d.supplier_aktif],['Penjualan hari ini',rupiah(d.penjualan_hari_ini)],['Pembelian hari ini',rupiah(d.pembelian_hari_ini)],['Laba kotor hari ini',d.laba_hari_ini == null ? 'Tidak tersedia' : rupiah(d.laba_hari_ini)],['Total Stok',d.total_stok],['Transaksi Penjualan',d.jumlah_penjualan],['Total Penjualan',rupiah(d.total_penjualan)],['Total Pembelian',rupiah(d.total_pembelian)]];
+  return <><PageHeader title="Dashboard" description="Ringkasan inventaris dan aktivitas toko."><button className="btn btn-outline-secondary" onClick={reload}>Muat ulang</button></PageHeader><Alert error={error}/><div className="stats-grid">{stats.map(([label,value])=><div className="card shadow-sm stat" key={label}><span>{label}</span><strong>{loading||error?'—':value}</strong></div>)}</div>{!loading&&!error&&<TurnoverChart weekly={d.mingguan} monthly={d.bulanan}/>}<Panel title="Stok Menipis (≤ 5)"><DataTable headers={['Nama Produk','Stok','Harga Jual']} loading={loading} empty={!d.stok_menipis?.length} message="Tidak ada produk dengan stok menipis.">{d.stok_menipis?.map(p=><tr key={p._id}><td>{p.nama_produk}</td><td><span className={`badge ${p.stok===0?'text-bg-danger':'text-bg-warning'}`}>{p.stok}</span></td><td>{rupiah(p.harga_jual)}</td></tr>)}</DataTable></Panel><p className="small text-secondary mt-3">Ringkasan penjualan dan pembelian dihitung dari histori yang masih tersimpan.</p></>;
+}
