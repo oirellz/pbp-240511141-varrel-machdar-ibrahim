@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="uts-kasir">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/uts-kasir.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
